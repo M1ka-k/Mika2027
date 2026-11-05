@@ -2,7 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:Mika2027.Models"
-             x:Class="Mika2027.Views.NewInventoryPage">
+             xmlns:vm="clr-namespace:Mika2027.ViewModels"
+             x:Class="Mika2027.Views.NewInventoryPage"
+             x:DataType="vm:NewInventoryViewModel">
 
     <CollectionView ItemsSource="{Binding Yarns}"
                     Margin="5">
@@ -16,7 +18,6 @@
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="models:Yarn">
 
-                <!-- Added Shadow and slightly larger corner radius for a cubicle look -->
                 <Border Background="Beige"
                         StrokeShape="RoundRectangle 8"
                         StrokeThickness="1"
@@ -26,17 +27,14 @@
                         <Shadow Brush="Gray" Offset="0,2" Radius="4" Opacity="0.2" />
                     </Border.Shadow>
 
-                    <!-- Increased Image height from 140 to 180 to make it taller/square-like -->
                     <Grid RowDefinitions="180, Auto">
 
-                        <!-- Image: Taller box -->
                         <Image Grid.Row="0"
                                Aspect="AspectFit"
                                BackgroundColor="White"
                                Margin="10"
                                Source="{Binding Image, TargetNullValue='placeholder.png'}" />
 
-                        <!-- Text area -->
                         <VerticalStackLayout Grid.Row="1" Padding="10,4,10,8">
                             <Label Text="{Binding Name}"
                                    FontAttributes="Bold"

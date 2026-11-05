@@ -1,65 +1,55 @@
 <?xml version="1.0" encoding="utf-8" ?>
- 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:helper="clr-namespace:Mika2027.Helper"
+             xmlns:vm="clr-namespace:Mika2027.ViewModels"
              x:Class="Mika2027.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
              Title="Login">
 
     <ScrollView>
-
         <Grid Padding="35,20">
-
             <VerticalStackLayout Spacing="9">
 
-                <Label x:Name="errorMsgGenral"
-                       Style="{StaticResource ErrorLabel}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorGeneral}" />
 
-                <Entry x:Name="userName"
-                       Placeholder="Enter Username"
-                       MaxLength="50" />
+                <Entry Placeholder="Enter Username"
+                       MaxLength="50"
+                       Text="{Binding UserName}" />
 
-                <Label x:Name="errorMsgName"
-                        Style="{StaticResource ErrorLabel}"  />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorName}" />
 
                 <Grid ColumnDefinitions="*,45">
 
-                    <Entry x:Name="password"
-                           Placeholder="Enter password"
+                    <Entry Placeholder="Enter password"
                            MaxLength="50"
-                           IsPassword="True" />
+                           IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertBool}}"
+                           Text="{Binding Password}" />
 
                     <Button Grid.Column="1"
-                            x:Name="togglePassBtn"
                             FontFamily="Icons"
-                            Text="{x:Static helper:IconFont.Visibility_off}"
+                            Text="{Binding PasswordIcon}"
                             Padding="0"
-                            BackgroundColor="{x:StaticResource MikaPrimary}"
+                            BackgroundColor="{StaticResource MikaPrimary}"
                             CornerRadius="30"
-                            Pressed="ShowPassword"
-                            Released="HidePassword" />
-
+                            Command="{Binding TogglePasswordCommand}" />
                 </Grid>
 
-                <Label x:Name="errorMsgPass"
-                       Style="{StaticResource ErrorLabel}"/>
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorPass}" />
 
-                <Button x:Name="sendToReg"
-                        Text="Don't have an account? Sign Up here"
-                        Clicked="LinkToReg"
+                <Button Text="Don't have an account? Sign Up here"
                         HorizontalOptions="Center"
                         Style="{StaticResource LinkButton}"
-                 />
+                        Command="{Binding GoToRegisterCommand}" />
 
-                <Button x:Name="LoginButton"
-                    Text="Login"
-                    Style="{StaticResource SuperButton}"
-                    Clicked="ButtonClickedLogin" />
+                <Button Text="Login"
+                        Style="{StaticResource SuperButton}"
+                        Command="{Binding LoginCommand}" />
 
             </VerticalStackLayout>
-
         </Grid>
-
     </ScrollView>
-
 </ContentPage>

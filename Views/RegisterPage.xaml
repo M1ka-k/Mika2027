@@ -1,72 +1,69 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:helper="clr-namespace:Mika2027.Helper"
+             xmlns:vm="clr-namespace:Mika2027.ViewModels"
              x:Class="Mika2027.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
              Title="Sign Up">
 
     <ScrollView>
         <Grid Padding="35,20">
             <VerticalStackLayout Spacing="8">
 
-                <Label x:Name="errorMsgGenral"
-                       Style="{StaticResource ErrorLabel}"/>
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorGeneral}" />
 
-                <Entry x:Name="fullName"
-                       Placeholder="Enter full name"
-                       MaxLength="50" />
+                <Entry Placeholder="Enter full name"
+                       MaxLength="50"
+                       Text="{Binding FullName}" />
 
-                <Label x:Name="errorMsgFullName"
-                       Style="{StaticResource ErrorLabel}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorFullName}" />
 
-                <Entry x:Name="email"
-                       Placeholder="Enter Email"
+                <Entry Placeholder="Enter Email"
                        MaxLength="100"
-                       Keyboard="Email" />
+                       Keyboard="Email"
+                       Text="{Binding Email}" />
 
-                <Label x:Name="errorMsgEmail"
-                       Style="{StaticResource ErrorLabel}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorEmail}" />
 
                 <Grid ColumnDefinitions="*,45">
 
-                    <Entry x:Name="password1"
-                           Placeholder="Enter password"
+                    <Entry Placeholder="Enter password"
                            MaxLength="50"
-                           IsPassword="True" />
+                           IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertBool}}"
+                           Text="{Binding Password1}" />
 
                     <Button Grid.Column="1"
-                            x:Name="togglePassBtn"
                             FontFamily="Icons"
-                            Text="{x:Static helper:IconFont.Visibility_off}"
+                            Text="{Binding PasswordIcon}"
                             Padding="0"
                             CornerRadius="30"
-                            BackgroundColor="{x:StaticResource MikaPrimary}"
-                            Pressed="ShowPassword"
-                            Released="HidePassword" />
+                            BackgroundColor="{StaticResource MikaPrimary}"
+                            Command="{Binding TogglePasswordCommand}" />
 
                 </Grid>
 
-                <Label x:Name="errorMsgPass"
-                       Style="{StaticResource ErrorLabel}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorPass}" />
 
-                <Entry x:Name="password2"
-                       Placeholder="Confirm password"
+                <Entry Placeholder="Confirm password"
                        MaxLength="50"
-                       IsPassword="True" />
+                       IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertBool}}"
+                       Text="{Binding Password2}" />
 
-                <Label x:Name="errorMsgConfirm"
-                       Style="{StaticResource ErrorLabel}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorConfirm}" />
 
-                <Button x:Name="sendToLogin"
-                        Text="Already have an account? Login here"
+                <Button Text="Already have an account? Login here"
                         Style="{StaticResource LinkButton}"
-                         />
+                        Command="{Binding GoToLoginCommand}" />
 
-                <Button x:Name="RegisterButton"
-                        Text="SignUp"
-                        Clicked="ButtonClickedRegister"
+                <Button Text="SignUp"
                         HorizontalOptions="Center"
-                        Style="{StaticResource SuperButton}" />
+                        Style="{StaticResource SuperButton}"
+                        Command="{Binding RegisterCommand}" />
 
             </VerticalStackLayout>
         </Grid>

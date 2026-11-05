@@ -1,17 +1,23 @@
-using Mika2027.Models;
-using Mika2027.Services;
+using Mika2027.ViewModels;
 
 namespace Mika2027.Views;
 
 public partial class NewInventoryPage : ContentPage
 {
-    public List<Yarn> Yarns{ get; set; }
+    public NewInventoryViewModel ViewModel { get; }
 
     public NewInventoryPage()
     {
         InitializeComponent();
 
-        Yarns = DataRepo.yarns.ToList();
-        BindingContext = this;
+        ViewModel = new NewInventoryViewModel();
+        BindingContext = ViewModel;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        ViewModel.Refresh();
     }
 }
