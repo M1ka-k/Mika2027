@@ -10,7 +10,8 @@ public partial class InventoryListPage : ContentPage
     {
 
         InitializeComponent();
-        PopulateYarnList();
+        if(DataRepo.Instance.yarns != null) PopulateYarnList();
+
     }
 
    
@@ -19,7 +20,7 @@ public partial class InventoryListPage : ContentPage
     {
         YarnFlexLayout.Children.Clear();
 
-        foreach (var yarn in DataRepo.yarns)
+        foreach (var yarn in DataRepo.Instance.yarns)
         {
             YarnFlexLayout.Children.Add(CreateYarnBorder(yarn));
         }
@@ -64,7 +65,7 @@ public partial class InventoryListPage : ContentPage
 
         var detailsLabel = new Label
         {
-            Text = $"{yarn.Skeins} skein(s) • {yarn.Grams}g • {yarn.Yards}yds",
+            Text = $"{yarn.Skeins} skein(s) • {yarn.Grams}g • {yarn.Meters}yds",
             FontSize = 11,
             FontAttributes = FontAttributes.Italic
         };

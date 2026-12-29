@@ -1,0 +1,84 @@
+{
+  "SharedProjects": {
+    "pro-j1": {
+      "gjerprth": {
+        "Creator": "motti motke",
+        "Difficulty": "2",
+        "Name": "SOTR tapestry",
+        "Image": "img1",
+        "IsShared": true,
+        "Yarns": {
+          "rhttfrnj": true,
+          "fhuasff": true
+        },
+        "Yartage": "120",
+        "HookSize": "4",
+        "IsFreeHand": false,
+        "Timer": "01.12.03",
+        "StartDate": "13:12:2026"
+      }
+    }
+  },
+
+  "Users": {
+
+    "A1I8pHzSsXTJG03QdeDaINhiffz2": {
+      "FullName": "motti motke",
+      "Projects": {
+        "gjerprth": {
+          "Name": "SOTR tapestry",
+          "Image": "img1",
+          "IsShared": true,
+          "Yarns": {
+            "rhttfrnj": "true",
+            "fhuasff": "true"
+          },
+          "Yartage": "120",
+          "HookSize": "4",
+          "IsFreeHand": false,
+          "Timer": "01.12.03",
+          "StartDate": "13:12:2026"
+        },
+        "hjghjjh": {
+          "rhttfrnj": true,
+          "fhuasff": true,
+          "gggg": true
+        }
+      }
+
+    }
+  },
+
+  "Yarns": {
+    "rhttfrnj": {
+      "Name": "baba",
+      "Brand": "MaxStock",
+      "Weight": "4",
+      "Material": "grsddgfr",
+      "Color": "Yellow"
+    },
+    "fhuasff": {
+      "Name": "baba",
+      "Brand": "MaxStock",
+      "Weight": "4",
+      "Material": "grsddgfr",
+      "Color": "Purple"
+    },
+    "gggg": {
+      "Name": "baba",
+      "Brand": "MaxStock",
+      "Weight": "4",
+      "Material": "grsddgfr",
+      "Color": "Black"
+    }
+
+
+  },
+
+  "Materials": {
+    "grsddgfr": {
+      "Name": "Acrylic",
+      "Percent": 100
+    }
+  }
+}

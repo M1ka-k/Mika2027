@@ -8,11 +8,10 @@ namespace Mika2027
         public App()
         {
             InitializeComponent();
-            DataRepo.LoadYarnFakeData();
-            DataRepo.LoadUserFakeData();
+            //DataRepo.Instance.LoadYarnFakeData();
+            //DataRepo.Instance.LoadUserFakeData();
 
         }
-
         protected override Window CreateWindow(IActivationState? activationState)
         {
             return new Window(new AppShell());

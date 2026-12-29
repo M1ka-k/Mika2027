@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Mika2027.ViewModels"
+             xmlns:models="clr-namespace:Mika2027.Models"
+             x:Class="Mika2027.Views.AddNewYarnPage"
+             x:DataType="vm:AddNewYarnViewModel"
+             x:Name="Page"
+             Title="{Binding PageTitle}">
+
+    <ScrollView>
+        <Grid Padding="35,20">
+            <VerticalStackLayout Spacing="9">
+
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorGeneral}" />
+
+                <Entry Placeholder="Enter yarn name"
+                       MaxLength="100"
+                       Text="{Binding Name}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorName}" />
+
+                <Entry Placeholder="Enter brand name"
+                       MaxLength="100"
+                       Text="{Binding Brand}" />
+
+                <Grid ColumnDefinitions="*, 40, 60, 40" ColumnSpacing="4">
+                    <Label Text="Amount of skeins" VerticalOptions="Center" TextColor="Black" FontSize="16"/>
+                    <Button Grid.Column="1" Text="-" Style="{StaticResource LinkButton}"
+                            FontSize="20" FontAttributes="Bold"
+                            Command="{Binding DecreaseSkeinsCommand}" />
+                    <Entry Grid.Column="2" Keyboard="Numeric" MaxLength="10"
+                           Text="{Binding Skeins}" HorizontalTextAlignment="Center" />
+                    <Button Grid.Column="3" Text="+" Style="{StaticResource LinkButton}"
+                            FontSize="20" FontAttributes="Bold"
+                            Command="{Binding IncreaseSkeinsCommand}" />
+                </Grid>
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorSkeins}" />
+
+                <Grid ColumnDefinitions="*, 40, 60, 40" ColumnSpacing="4">
+                    <Label Text="Yarn weight (0-8)" VerticalOptions="Center" TextColor="Black" FontSize="16"/>
+                    <Button Grid.Column="1" Text="-" Style="{StaticResource LinkButton}"
+                            FontSize="20" FontAttributes="Bold"
+                            Command="{Binding DecreaseWeightCommand}" />
+                    <Entry Grid.Column="2" Keyboard="Numeric" MaxLength="1"
+                           Text="{Binding Weight}" HorizontalTextAlignment="Center" />
+                    <Button Grid.Column="3" Text="+" Style="{StaticResource LinkButton}"
+                            FontSize="20" FontAttributes="Bold"
+                            Command="{Binding IncreaseWeightCommand}" />
+                </Grid>
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorWeight}" />
+
+                <!-- ✅ תיקון: הוספת שדה גרמים שהיה חסר לחלוטין -->
+                <Entry Placeholder="Enter weight (grams)"
+                       Keyboard="Numeric"
+                       MaxLength="10"
+                       Text="{Binding Grams}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorGrams}" />
+
+                <Entry Placeholder="Enter length (meters)"
+                       Keyboard="Numeric"
+                       MaxLength="10"
+                       Text="{Binding Meters}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMeters}" />
+
+                <Entry Placeholder="Enter color lot"
+                       MaxLength="50"
+                       Text="{Binding ColorLot}" />
+
+                <Label Text="Materials" FontAttributes="Bold" Margin="0,10,0,0" />
+
+                <FlexLayout BindableLayout.ItemsSource="{Binding Materials}" Wrap="Wrap" Direction="Row">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Material">
+                            <Border StrokeThickness="0"
+                                    BackgroundColor="{StaticResource MikaPrimary}"
+                                    Padding="10,5"
+                                    Margin="0,0,6,6"
+                                    StrokeShape="RoundRectangle 15">
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{Binding .}" TextColor="White"
+                                           VerticalOptions="Center" FontSize="12"/>
+                                    <Label Text="✕" TextColor="White" FontSize="12" VerticalOptions="Center">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={x:Reference Page}, Path=BindingContext.RemoveMaterialCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+
+                <Grid ColumnDefinitions="*, 60, 45" ColumnSpacing="9">
+                    <Picker Grid.Column="0"
+                            Title="Choose material(s)"
+                            ItemsSource="{Binding FiberOptions}"
+                            SelectedItem="{Binding SelectedFiberOption}" />
+                    <Entry Grid.Column="1"
+                           Placeholder="%"
+                           Keyboard="Numeric"
+                           MaxLength="3"
+                           Text="{Binding NewFiberPercent}"
+                           HorizontalTextAlignment="Center" />
+                    <Button Grid.Column="2"
+                            Text="+"
+                            FontSize="22"
+                            Padding="0"
+                            BackgroundColor="{StaticResource MikaPrimary}"
+                            TextColor="White"
+                            CornerRadius="22"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Command="{Binding AddMaterialCommand}" />
+                </Grid>
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorMaterials}" />
+
+                <Label Text="Colors" FontAttributes="Bold" Margin="0,10,0,0" />
+
+                <FlexLayout BindableLayout.ItemsSource="{Binding Colors}" Wrap="Wrap" Direction="Row">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="{x:Null}">
+                            <Border StrokeThickness="0"
+                    BackgroundColor="{StaticResource MikaPrimary}"
+                    Padding="10,5"
+                    Margin="0,0,6,6"
+                    StrokeShape="RoundRectangle 15">
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{Binding .}" TextColor="White"
+                           VerticalOptions="Center" FontSize="12"/>
+
+                                    <Label Text="✕" TextColor="White" FontSize="12" VerticalOptions="Center">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                Command="{Binding Source={x:Reference Page}, Path=BindingContext.RemoveColorCommand}"
+                                CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+
+                <Grid ColumnDefinitions="*, 45" ColumnSpacing="9">
+                    <Picker Grid.Column="0"
+                            Title="Enter color(s)"
+                            ItemsSource="{Binding ColorOptions}"
+                            SelectedItem="{Binding SelectedColorOption}"
+                            ItemDisplayBinding="{Binding Name}" />
+                    <Button Grid.Column="1"
+                            Text="+"
+                            FontSize="22"
+                            Padding="0"
+                            BackgroundColor="{StaticResource MikaPrimary}"
+                            TextColor="White"
+                            CornerRadius="22"
+                            WidthRequest="44"
+                            HeightRequest="44"
+                            Command="{Binding AddColorCommand}" />
+                </Grid>
+                <Label Style="{StaticResource ErrorLabel}" Text="{Binding ErrorColors}" />
+
+                <HorizontalStackLayout Spacing="6">
+                    <CheckBox IsChecked="{Binding IsNaturalFibers}" Color="{StaticResource MikaPrimary}" />
+                    <Label Text="Natural fibers" VerticalOptions="Center" TextColor="Black"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="6">
+                    <CheckBox IsChecked="{Binding IsMachineWashable}" Color="{StaticResource MikaPrimary}" />
+                    <Label Text="Machine washable" VerticalOptions="Center" TextColor="Black"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="6">
+                    <CheckBox IsChecked="{Binding IsVarigated}" Color="{StaticResource MikaPrimary}" />
+                    <Label Text="Variegated" VerticalOptions="Center" TextColor="Black"/>
+                </HorizontalStackLayout>
+
+                <Button Text="{Binding SaveButtonText}"
+                        Style="{StaticResource SuperButton}"
+                        Command="{Binding SaveCommand}" />
+
+                <Button Text="Cancel"
+                        HorizontalOptions="Center"
+                        Style="{StaticResource LinkButton}"
+                        Command="{Binding CancelCommand}" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

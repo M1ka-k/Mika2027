@@ -8,11 +8,12 @@ namespace Mika2027.Models
 {
     public class Yarn
     {
+        public string Id { get; set; }
         public string Name { get; set; }
         public string? Brand { get; set; }
         public int Weight { get; set; }
         public double Grams { get; set; }
-        public double Yards { get; set; }
+        public double Meters { get; set; }
         public List<Material> Materials { get; set; } = new();
         public List<String> Colors { get; set; }
         public int Skeins { get; set; }
@@ -45,7 +46,7 @@ namespace Mika2027.Models
 
         public string GetDetailsSummary()
         {
-            return $"{Skeins} skein(s) • {Grams}g • {Yards}yds";
+            return $"{Skeins} skein(s) • {Grams}g • {Meters}yds";
         }
 
     }

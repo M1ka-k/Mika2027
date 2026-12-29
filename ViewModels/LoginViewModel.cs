@@ -16,13 +16,12 @@ namespace Mika2027.ViewModels
 
         #region Backing Fields
 
-        private string _userName = "";
-        private string _password = "";
-        private bool _isPasswordVisible;
-        private string _errorGeneral = "";
-        private string _errorName = "";
-        private string _errorPass = "";
-        private bool _isBusy;
+        private string userName = "";
+        private string password = "";
+        private bool isPasswordVisible;
+        private string errorGeneral = "";
+        private string errorName = "";
+        private string errorPass = "";
 
         #endregion
 
@@ -30,31 +29,31 @@ namespace Mika2027.ViewModels
 
         public string UserName
         {
-            get => _userName;
+            get => userName;
             set { 
-                if (_userName == value) return;
-                _userName = value;
+                if (userName == value) return;
+                userName = value;
                 OnPropertyChanged();
                 }
         }
 
         public string Password
         {
-            get => _password;
+            get => password;
             set { 
-                if (_password == value) return;
-                _password = value;
+                if (password == value) return;
+                password = value;
                 OnPropertyChanged();
             }
         }
 
         public bool IsPasswordVisible
         {
-            get => _isPasswordVisible;
+            get => isPasswordVisible;
             set
             {
-                if (_isPasswordVisible == value) return;
-                _isPasswordVisible = value;
+                if (isPasswordVisible == value) return;
+                isPasswordVisible = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(PasswordIcon));
             }
@@ -77,43 +76,36 @@ namespace Mika2027.ViewModels
 
         public string ErrorGeneral
         {
-            get => _errorGeneral;
+            get => errorGeneral;
             set { 
-                if (_errorGeneral == value) return;
-                _errorGeneral = value;
+                if (errorGeneral == value) return;
+                errorGeneral = value;
                 OnPropertyChanged(); 
             }
         }
 
         public string ErrorName
         {
-            get => _errorName;
+            get => errorName;
             set { 
-                if (_errorName == value)
+                if (errorName == value)
                     return; 
-                _errorName = value;
+                errorName = value;
                 OnPropertyChanged(); 
             }
         }
 
         public string ErrorPass
         {
-            get => _errorPass;
+            get => errorPass;
             set { 
-                if (_errorPass == value)
-                    return; _errorPass = value;
+                if (errorPass == value)
+                    return; errorPass = value;
                 OnPropertyChanged();
             }
         }
 
-        public bool IsBusy
-        {
-            get => _isBusy;
-            set { if (_isBusy == value)
-                    return;
-                _isBusy = value;
-                OnPropertyChanged(); }
-        }
+
 
         #endregion
 
@@ -129,16 +121,16 @@ namespace Mika2027.ViewModels
 
         public LoginViewModel()
         {
-            LoginCommand = new Command(async () => await LoginAsync());
+            LoginCommand = new Command(async () => await TryLogin());
             TogglePasswordCommand = new Command(() => IsPasswordVisible = !IsPasswordVisible);
             GoToRegisterCommand = new Command(async () => await Shell.Current.GoToAsync("//RegisterPage"));
         }
 
         #endregion
 
-        #region Login Logic
+        #region Methods
 
-        private async Task LoginAsync()
+        private async Task TryLogin()
         {
             ErrorGeneral = "";
             ErrorName = "";
@@ -164,7 +156,7 @@ namespace Mika2027.ViewModels
             if (!isValidEmail || !isValidPass)
                 return;
 
-            bool isAuthenticated = DataRepo.CheckUserAuth(UserName, Password);
+            bool isAuthenticated = await DataRepo.Instance.CheckUserAuth(UserName, Password);
 
             if (!isAuthenticated)
             {

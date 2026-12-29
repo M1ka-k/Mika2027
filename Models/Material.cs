@@ -2,8 +2,10 @@
 {
     public class Material
     {
+        public int Id { get; set; }
         public string FiberName { get; set; }
         public int Percent { get; set; }
+
 
         public override string ToString()
         {

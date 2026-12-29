@@ -28,6 +28,11 @@
     Route="RegisterPage" />
 
     <ShellContent
+    Title="Yarn Properties"
+    ContentTemplate="{DataTemplate local:AddNewYarnPage}"
+    Route="AddNewYarnPage" />
+
+    <ShellContent
     Title="Main"
     ContentTemplate="{DataTemplate local:MainPage}"
     Route="MainPage" />

@@ -17,17 +17,16 @@ namespace Mika2027.ViewModels
 
         #region Backing Fields
 
-        private string _fullName = "";
-        private string _email = "";
-        private string _password1 = "";
-        private string _password2 = "";
-        private bool _isPasswordVisible;
-        private string _errorGeneral = "";
-        private string _errorFullName = "";
-        private string _errorEmail = "";
-        private string _errorPass = "";
-        private string _errorConfirm = "";
-        private bool _isBusy;
+        private string fullName = "";
+        private string email = "";
+        private string password1 = "";
+        private string password2 = "";
+        private bool isPasswordVisible;
+        private string errorGeneral = "";
+        private string errorFullName = "";
+        private string errorEmail = "";
+        private string errorPass = "";
+        private string errorConfirm = "";
 
         #endregion
 
@@ -35,78 +34,122 @@ namespace Mika2027.ViewModels
 
         public string FullName
         {
-            get => _fullName;
-            set { if (_fullName == value) return; _fullName = value; OnPropertyChanged(); }
+            get => fullName;
+            set { 
+                if (fullName == value)
+                    return;
+                fullName = value;
+                OnPropertyChanged();
+            }
         }
 
         public string Email
         {
-            get => _email;
-            set { if (_email == value) return; _email = value; OnPropertyChanged(); }
+            get => email;
+            set { if (email == value)
+                    return;
+                email = value;
+                OnPropertyChanged();
+            }
         }
 
         public string Password1
         {
-            get => _password1;
-            set { if (_password1 == value) return; _password1 = value; OnPropertyChanged(); }
+            get => password1;
+            set { 
+                if (password1 == value)
+                    return; 
+                password1 = value;
+                OnPropertyChanged(); 
+            }
         }
 
         public string Password2
         {
-            get => _password2;
-            set { if (_password2 == value) return; _password2 = value; OnPropertyChanged(); }
+            get => password2;
+            set { 
+                if (password2 == value)
+                    return; 
+                password2 = value;
+                OnPropertyChanged();
+            }
         }
 
         public bool IsPasswordVisible
         {
-            get => _isPasswordVisible;
+            get => isPasswordVisible;
             set
             {
-                if (_isPasswordVisible == value) return;
-                _isPasswordVisible = value;
+                if (isPasswordVisible == value) return;
+                isPasswordVisible = value;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(PasswordIcon));
             }
         }
 
-        public string PasswordIcon => IsPasswordVisible
-            ? IconFont.Visibility
-            : IconFont.Visibility_off;
+        public string PasswordIcon
+        {
+            get
+            {
+                if (IsPasswordVisible)
+                {
+                    return "visibility";
+                }
+                else
+                {
+                    return "visibility_off";
+                }
+            }
+        }
 
         public string ErrorGeneral
         {
-            get => _errorGeneral;
-            set { if (_errorGeneral == value) return; _errorGeneral = value; OnPropertyChanged(); }
+            get => errorGeneral;
+            set { if (errorGeneral == value) return; errorGeneral = value; OnPropertyChanged(); }
         }
 
         public string ErrorFullName
         {
-            get => _errorFullName;
-            set { if (_errorFullName == value) return; _errorFullName = value; OnPropertyChanged(); }
+            get => errorFullName;
+            set { 
+                if (errorFullName == value)
+                    return;
+                errorFullName = value;
+                OnPropertyChanged(); 
+            }
         }
 
         public string ErrorEmail
         {
-            get => _errorEmail;
-            set { if (_errorEmail == value) return; _errorEmail = value; OnPropertyChanged(); }
+            get => errorEmail;
+            set { 
+                if (errorEmail == value)
+                    return;
+                errorEmail = value; 
+                OnPropertyChanged();
+            }
         }
 
         public string ErrorPass
         {
-            get => _errorPass;
-            set { if (_errorPass == value) return; _errorPass = value; OnPropertyChanged(); }
+            get => errorPass;
+            set { 
+                if (errorPass == value)
+                    return; 
+                errorPass = value;
+                OnPropertyChanged(); 
+            }
         }
 
         public string ErrorConfirm
         {
-            get => _errorConfirm;
-            set { if (_errorConfirm == value) return; _errorConfirm = value; OnPropertyChanged(); }
-        }
-
-        public bool IsBusy
-        {
-            get => _isBusy;
-            set { if (_isBusy == value) return; _isBusy = value; OnPropertyChanged(); }
+            get => errorConfirm;
+            set { 
+                if (errorConfirm == value)
+                    return;
+                errorConfirm = value;
+                OnPropertyChanged();
+            }
         }
 
         #endregion
@@ -130,7 +173,7 @@ namespace Mika2027.ViewModels
 
         #endregion
 
-        #region Register Logic
+        #region Methods
 
         private async Task RegisterAsync()
         {
@@ -160,10 +203,9 @@ namespace Mika2027.ViewModels
             }
             else
             {
-                var user = DataRepo.users.Find(u =>
-                    u.Email.Equals(Email, StringComparison.OrdinalIgnoreCase));
+                bool isEmailExsits = await DataRepo.Instance.CheckEmailExists(Email);
 
-                if (user != null)
+                if (isEmailExsits)
                 {
                     ErrorEmail = "Email already exists";
                     isValid = false;
@@ -195,14 +237,7 @@ namespace Mika2027.ViewModels
             if (!isValid)
                 return;
 
-            User newUser = new User
-            {
-                FullName = FullName,
-                Email = Email,
-                Password = Password1
-            };
-
-            DataRepo.users.Add(newUser);
+            await DataRepo.Instance.AddUser(Email, Password1, FullName);
             await Shell.Current.GoToAsync("//MainPage");
         }
 
